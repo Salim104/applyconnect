@@ -1,12 +1,14 @@
 // /app/(components)/ProductCard.jsx
 import Image from 'next/image';
 import { ShoppingCart } from 'lucide-react';
+import ProductDetailDialog from './ProductDetailDialog';
 
 export default function ProductCard({ product }) {
   const { name, price, originalPrice, discount, images, rating, reviews } = product;
   
   return (
-    <div className="bg-gray-100 rounded-2xl p-6 relative group hover:shadow-xl transition-all duration-300 cursor-pointer">
+    <ProductDetailDialog product={product}>
+      <div className="bg-gray-100 rounded-2xl p-6 relative group hover:shadow-xl transition-all duration-300 cursor-pointer">
       {/* Discount Badge */}
       {discount && (
         <div className="absolute top-4 left-4 z-10">
@@ -64,6 +66,7 @@ export default function ProductCard({ product }) {
           Add to Cart
         </button>
       </div>
-    </div>
+      </div>
+    </ProductDetailDialog>
   );
 }

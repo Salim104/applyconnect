@@ -1,10 +1,13 @@
 'use client';
 import React, { useState } from 'react';
 import { Search, User, ShoppingCart, Menu, X } from 'lucide-react';
+import { useCart } from '@/app/(context)/CartContext';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { getTotalItems } = useCart();
   const navLinks = ['Mac', 'iPhone', 'iPad', 'Watch', 'AirPods', 'Accessories'];
+  const totalCartItems = getTotalItems();
 
   return (
     <header className="bg-[#1d1d1f] text-white">
@@ -49,10 +52,16 @@ export default function Header() {
               <User className="w-5 h-5" />
             </button>
             <button 
-              className="hover:text-gray-300 transition-colors"
+              className="relative hover:text-gray-300 transition-colors"
               aria-label="Cart"
             >
               <ShoppingCart className="w-5 h-5" />
+              {totalCartItems > 0 && (
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white 
+                  rounded-full w-4 h-4 flex items-center justify-center text-xs">
+                  {totalCartItems}
+                </span>
+              )}
             </button>
           </div>
 
@@ -99,10 +108,16 @@ export default function Header() {
                 <User className="w-6 h-6" />
               </button>
               <button 
-                className="hover:text-gray-300 transition-colors"
+                className="relative hover:text-gray-300 transition-colors"
                 aria-label="Cart"
               >
                 <ShoppingCart className="w-6 h-6" />
+                {totalCartItems > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white 
+                    rounded-full w-5 h-5 flex items-center justify-center text-xs">
+                    {totalCartItems}
+                  </span>
+                )}
               </button>
             </div>
           </div>
